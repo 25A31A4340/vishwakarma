@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A free student-focused connector hub for AI, ML, Data Science, and CS careers — roadmaps, model rankings, dream companies, doubts & interview prep, papers, news, internships, algorithms, founder stories, and movie lessons."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://viswakarma-green.vercel.app/" />
+    <meta property="og:title" content="Project S — Student AI & Data Career Hub" />
+    <meta
+      property="og:description"
+      content="98 interactive roadmaps, Artificial Analysis model rankings, 94 doubts & interview guides, 50 research papers, 28 dream companies, industry news, internships, algorithms, vision journeys, and movie lessons."
+    />
+    <meta property="og:image" content="https://viswakarma-green.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Project S — Student AI & Data Career Hub" />
+    <meta
+      name="twitter:description"
+      content="Free verified AI, ML, Data Science, and CS career hub for students in India."
+    />
+    <meta name="twitter:image" content="https://viswakarma-green.vercel.app/og-image.png" />
+    <title>Project S — Student AI &amp; Data Connector Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f141b'/%3E%3Ccircle cx='10' cy='22' r='3' fill='%2338bdf8'/%3E%3Ccircle cx='22' cy='10' r='3' fill='%232dd4bf'/%3E%3Ccircle cx='22' cy='22' r='2.5' fill='%2394a3b8'/%3E%3Cpath d='M12.2 19.8L19.8 12.2M13 22h6.5' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css?v=4" />
+    <link rel="stylesheet" href="./styles/layout.css?v=12" />
+    <link rel="stylesheet" href="./styles/components.css?v=5" />
+    <link rel="stylesheet" href="./styles/roadmap-canvas.css?v=10" />
+    <link rel="stylesheet" href="./styles/roadmap-sh.css?v=10" />
+    <link rel="stylesheet" href="./styles/chat-home.css?v=6" />
+    <link rel="stylesheet" href="./styles/rankings-aa.css?v=15" />
+    <link rel="stylesheet" href="./styles/editorial-polish.css?v=15" />
+    <link rel="stylesheet" href="./styles/explore-v2.css?v=2" />
+    <link rel="stylesheet" href="./styles/explore-v3.css?v=3" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell" id="app-shell">
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation and conversations">
+        <!-- Populated by src/components/sidebar.js -->
+      </aside>
+
+      <div class="workspace-column">
+        <header class="mobile-topbar" id="mobile-topbar">
+          <button
+            type="button"
+            class="icon-btn"
+            id="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <a href="#/" class="mobile-brand" id="mobile-brand-link">Project S</a>
+          <div style="display:flex; gap:0.25rem; align-items:center;">
+            <button
+              type="button"
+              class="icon-btn"
+              id="mobile-search-btn"
+              aria-label="Search roadmaps and topics"
+              title="Search (Ctrl+K)"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn mobile-ask-btn"
+              id="mobile-ask-btn"
+              aria-label="Open Ask about this panel"
+              title="Ask about this page"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="storage-warning" id="storage-warning" role="status" hidden></div>
+
+        <main class="main-content" id="main-content" tabindex="-1">
+          <div class="view-loading" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Loading workspace...</p>
+          </div>
+        </main>
+
+        <footer class="app-site-footer" id="app-site-footer" aria-label="External reference attribution">
+          <span>
+            <strong id="app-footer-updated">Last updated: 2026-12-28</strong>
+            • We verify information from public sources. Always cross-check official pages.
+            • Free guides inspired independently by
+            <a href="https://roadmap.sh" target="_blank" rel="noopener noreferrer">roadmap.sh</a>
+            • Live benchmarks:
+            <a href="https://artificialanalysis.ai/models" target="_blank" rel="noopener noreferrer">artificialanalysis.ai</a>
+            • <a href="#/health">API Health &amp; Payments</a>
+          </span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Mobile bottom navigation bar (<= 820px) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <a href="#/" class="mobile-bnav-item" data-bnav="home">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#/roadmaps" class="mobile-bnav-item" data-bnav="roadmaps">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H12a3 3 0 0 0 3-3V9a3 3 0 0 1 .5-1.5"/></svg>
+        <span>Roadmaps</span>
+      </a>
+      <a href="#/basics" class="mobile-bnav-item" data-bnav="basics">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Doubts</span>
+      </a>
+      <a href="#/rankings" class="mobile-bnav-item" data-bnav="rankings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>Rankings</span>
+      </a>
+      <button type="button" class="mobile-bnav-item" id="mobile-bottom-nav-more" aria-label="Open all modules menu" aria-controls="sidebar">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+
+    <!-- Contextual Ask slide-over drawer -->
+    <div class="drawer-backdrop" id="ask-drawer-backdrop" hidden></div>
+    <aside
+      class="ask-drawer"
+      id="ask-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Ask about this item"
+      hidden
+    >
+      <!-- Populated by src/components/askPanel.js -->
+    </aside>
+
+    <!-- Roadmap Topic Detail slide-over drawer (Resources / Ask + 4-state status) -->
+    <div class="drawer-backdrop" id="topic-drawer-backdrop" hidden></div>
+    <aside
+      class="topic-drawer"
+      id="topic-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Topic details and resources"
+      hidden
+    >
+      <!-- Populated by src/components/topicDrawer.js -->
+    </aside>
+
+    <!-- Global Quick-Search Command Palette -->
+    <div class="palette-backdrop" id="search-palette-backdrop" hidden>
+      <!-- Populated by src/components/commandSearch.js -->
+    </div>
+
+    <div class="app-toast" id="app-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Live region for screen-reader announcements -->
+    <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto;">
+        <h1>JavaScript is required</h1>
+        <p>This app runs entirely in your browser with local storage. Please enable JavaScript and reopen <code>index.html</code>.</p>
+      </div>
+    </noscript>
+
+    <script>
+      window.addEventListener("error", function (event) {
+        var main = document.getElementById("main-content");
+        if (main && main.querySelector(".view-loading")) {
+          main.innerHTML =
+            '<div class="state-card error-state-card" role="alert">' +
+            '<h3>Could not start workspace</h3>' +
+            '<p>Try running <code>python scripts/bundle.py</code> or launching <code>Start Project S.bat</code>.</p>' +
+            '<p class="small mono">' + (event.message ? String(event.message).replace(/</g, "&lt;") : "Script load error") + '</p>' +
+            '</div>';
+        }
+      });
+    </script>
+    <script src="./app.bundle.js?v=56" defer></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+name = "project-s-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Store secrets securely (never in this file!):
+#   npx wrangler secret put OPENROUTER_API_KEY
+#   npx wrangler secret put ALLOWED_ORIGIN   # optional: https://yourname.github.io
+[vars]
+OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free"

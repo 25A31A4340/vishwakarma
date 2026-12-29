@@ -1,0 +1,941 @@
+/**
+ * Editorial polish layer inspired by the calm craft of Claude, ChatGPT, and Grok:
+ * - Zero box-soup: airy surfaces separated by whitespace & hairline dividers
+ * - Crisp reading measure (~720–740px), balanced line-height, subtle typography hierarchy
+ * - Transparent collapsible reasoning trace ("How this answer was built"), quiet Copy +
+ *   Sources pills, and contextual follow-up chips beneath every assistant reply
+ * - Seamless Dark and Light theme support
+ */
+
+@keyframes msgFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Flagship Chat Stream (Claude / ChatGPT / Grok polish) --- */
+.chat-thread-stream {
+  max-width: 740px;
+  padding: 1.5rem 1.25rem 2.2rem;
+  gap: 1.55rem;
+}
+
+.chat-thread-head {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.chat-head-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.chat-head-ctx {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.chat-head-ctx a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.chat-head-ctx a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.status-tiny-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-tiny-dot.is-verified {
+  background: #10b981;
+}
+
+.status-tiny-dot.is-draft {
+  background: #f59e0b;
+}
+
+.status-tiny-dot.is-demo {
+  background: #818cf8;
+}
+
+.stream-msg-user {
+  animation: msgFadeIn 0.18s ease-out;
+  max-width: 78%;
+  padding: 0.68rem 1.05rem;
+  border-radius: 22px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.52;
+  color: var(--text);
+}
+
+.assistant-turn {
+  animation: msgFadeIn 0.22s ease-out;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.assistant-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: -0.02em;
+}
+
+.assistant-body-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* Honest deterministic lookup disclosure (resembles Thought trace cleanly) */
+.reasoning-disclosure {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.1rem;
+}
+
+.reasoning-disclosure summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: var(--text-subtle);
+  padding: 0.18rem 0.5rem 0.18rem 0;
+  border-radius: 6px;
+  transition: color 0.12s ease;
+}
+
+.reasoning-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.reasoning-disclosure summary:hover {
+  color: var(--text-secondary);
+}
+
+.reasoning-chev {
+  display: inline-block;
+  font-size: 0.65rem;
+  transition: transform 0.16s ease;
+}
+
+.reasoning-disclosure[open] .reasoning-chev {
+  transform: rotate(90deg);
+}
+
+.reasoning-steps-box {
+  margin: 0.35rem 0 0.35rem;
+  padding: 0.5rem 0.8rem;
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.79rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+/* Crisp Editorial Prose */
+.assistant-prose {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--text);
+}
+
+.assistant-prose p {
+  margin: 0 0 0.72rem;
+}
+
+.assistant-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.assistant-prose ul {
+  margin: 0.28rem 0 0.78rem;
+  padding-left: 1.25rem;
+}
+
+.assistant-prose li {
+  margin-bottom: 0.36rem;
+}
+
+.assistant-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.08rem 0.34rem;
+}
+
+/* Subtle Action Row beneath every Assistant Reply */
+.msg-action-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-top: 0.1rem;
+}
+
+.msg-act-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-subtle);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.26rem 0.5rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.msg-act-btn:hover {
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+.msg-act-btn.is-copied {
+  color: var(--verified-text);
+}
+
+/* Collapsible Sources Drawer Pill inside Reply */
+.msg-sources-details {
+  margin: 0;
+}
+
+.msg-sources-details summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.msg-sources-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.msg-sources-details summary:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.msg-sources-panel {
+  margin-top: 0.5rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+/* Contextual Follow-Up Chips (like Grok / Claude / Perplexity) */
+.followup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-top: 0.25rem;
+}
+
+.followup-chip {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 0.3rem 0.78rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  transition: border-color 0.13s ease, background 0.13s ease, color 0.13s ease;
+}
+
+.followup-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Auto-sizing sleek pill textarea */
+.pill-textarea {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  resize: none;
+  padding: 0.34rem 0.2rem;
+  max-height: 160px;
+  outline: none;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.pill-textarea::placeholder {
+  color: var(--text-subtle);
+}
+
+/* --- Editorial Doubts / Concept Article (Zero Box-Soup!) --- */
+.article-wrap {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0.4rem 0 2rem;
+}
+
+.article-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.article-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.article-crumb a {
+  color: var(--text-muted);
+}
+
+.article-crumb a:hover {
+  color: var(--text);
+}
+
+.article-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.article-lead {
+  font-size: 1.09rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+  margin: 0 0 1.45rem;
+  max-width: 64ch;
+}
+
+.article-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.75rem;
+}
+
+.article-tag-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.article-section {
+  margin-bottom: 1.85rem;
+}
+
+.article-section h2 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.55rem;
+  color: var(--text);
+}
+
+.article-section p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.article-example {
+  margin-top: 0.45rem;
+  padding: 0.95rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.95rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+/* Hairline Accordion Doubts (Claude / Stripe / Linear feel) */
+.doubt-accordion-list {
+  border-top: 1px solid var(--border);
+}
+
+.doubt-accordion {
+  border-bottom: 1px solid var(--border);
+}
+
+.doubt-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.92rem 0.15rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: color 0.12s ease;
+}
+
+.doubt-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.doubt-accordion summary:hover {
+  color: var(--accent);
+}
+
+.doubt-acc-plus {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-subtle);
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+.doubt-accordion[open] .doubt-acc-plus {
+  transform: rotate(45deg);
+}
+
+.doubt-accordion p {
+  margin: 0 0 1rem;
+  font-size: 0.93rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+  padding-right: 1.5rem;
+}
+
+.article-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.article-quiet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.74rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.article-quiet-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.article-source-line {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Inline Doubt Composer inside Concept Article */
+.article-doubt-box {
+  margin-top: 1.8rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.article-doubt-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Quick category pills for large Doubts & Basics library */
+.category-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin: 0.15rem 0 0.85rem;
+}
+
+.cat-filter-pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  font-size: 0.77rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: border-color 0.13s ease, background 0.13s ease, color 0.13s ease;
+}
+
+.cat-filter-pill span {
+  font-size: 0.69rem;
+  opacity: 0.72;
+}
+
+.cat-filter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.cat-filter-pill.is-active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  font-weight: 600;
+}
+
+.cat-filter-pill.is-active span {
+  opacity: 0.82;
+}
+
+/* Subtle Directory Refinements (Doubts & Dream Companies) */
+.editorial-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .editorial-dir-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editorial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, transform 0.14s ease, background 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.editorial-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+/* =====================================================================
+ * GEMINI / ANTIGRAVITY EDITORIAL CHAT POLISH (Zero square-box soup!)
+ * Applies smoothly to Home chat, #/ask, and the slide-over Ask drawer.
+ * ===================================================================== */
+.chat-thread-stream {
+  max-width: 780px;
+  padding: 1.65rem 1.35rem 2.4rem;
+  gap: 1.85rem;
+}
+
+.chat-thread-head {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.stream-msg-user {
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface-elevated);
+  padding: 0.72rem 1.15rem;
+  font-size: 0.97rem;
+  line-height: 1.56;
+  letter-spacing: -0.005em;
+  max-width: 76%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="light"] .stream-msg-user {
+  background: #edf2fc;
+  color: #111827;
+  box-shadow: none;
+}
+
+.assistant-turn {
+  gap: 0.95rem;
+}
+
+.assistant-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #14b8a6 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.28);
+}
+
+.assistant-prose {
+  font-size: 0.99rem;
+  line-height: 1.76;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+
+.assistant-prose p {
+  margin: 0 0 0.86rem;
+}
+
+.assistant-prose ul {
+  margin: 0.35rem 0 0.92rem;
+  padding-left: 1.35rem;
+}
+
+.assistant-prose li {
+  margin-bottom: 0.44rem;
+}
+
+.assistant-prose strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.assistant-prose code {
+  font-size: 0.84em;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.14rem 0.4rem;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+html[data-theme="light"] .assistant-prose code {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Composer pill — airy Gemini / Antigravity rounded dock */
+.ask-pill-shell {
+  border-radius: 26px !important;
+  border: 1px solid var(--border-strong) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.18) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.ask-pill-shell:focus-within {
+  border-color: rgba(96, 165, 250, 0.7) !important;
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.14) !important;
+}
+
+html[data-theme="light"] .ask-pill-shell {
+  background: #ffffff !important;
+  border-color: #d8dde6 !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Slide-over Ask Drawer & #/ask View — open-canvas prose instead of rigid boxes! */
+.ask-shell {
+  background: var(--bg);
+}
+
+.ask-header {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  padding: 0.9rem 1.2rem;
+}
+
+.ask-offline-strip {
+  background: transparent !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent) !important;
+  color: var(--text-muted) !important;
+  padding: 0.45rem 1.2rem !important;
+  font-size: 0.76rem !important;
+}
+
+.ask-messages {
+  padding: 1.2rem 1.25rem !important;
+  gap: 1.3rem !important;
+}
+
+.chat-msg {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.chat-msg-user {
+  align-self: flex-end;
+  max-width: 82% !important;
+  border-radius: 20px !important;
+  background: var(--surface-elevated) !important;
+  color: var(--text) !important;
+  padding: 0.65rem 1.05rem !important;
+  font-size: 0.95rem !important;
+  line-height: 1.54 !important;
+}
+
+html[data-theme="light"] .chat-msg-user {
+  background: #edf2fc !important;
+  color: #111827 !important;
+}
+
+.chat-msg-assistant {
+  align-self: stretch;
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 0.97rem !important;
+  line-height: 1.72 !important;
+  letter-spacing: -0.004em;
+  color: var(--text) !important;
+}
+
+.chat-msg-assistant p {
+  margin: 0 0 0.78rem;
+}
+
+.chat-msg-assistant ul {
+  margin: 0.3rem 0 0.85rem;
+  padding-left: 1.3rem;
+}
+
+.chat-citations {
+  border: 0 !important;
+  border-left: 2px solid var(--border-strong) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0.25rem 0 0.25rem 0.8rem !important;
+  margin-top: 0.7rem !important;
+  font-size: 0.76rem !important;
+  color: var(--text-muted) !important;
+}
+
+.ask-prompts {
+  padding: 0.35rem 1.2rem 0.55rem !important;
+  border-top: 0 !important;
+}
+
+.ask-composer {
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent) !important;
+  padding: 0.8rem 1.2rem 1rem !important;
+  background: var(--bg) !important;
+}
+
+.ask-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
+  padding: 0.45rem 0.55rem 0.45rem 1rem;
+  border-radius: 24px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.ask-form .ask-input {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0.35rem 0.1rem !important;
+  box-shadow: none !important;
+  font-size: 0.94rem;
+}
+
+.ask-form .btn-primary {
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+}
+
+.editorial-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.editorial-card h2 {
+  font-size: 1.06rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.editorial-card p {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.editorial-card-foot {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+/* Safe Markdown Code Blocks, Headings & Ordered Lists (Live AI + rich guides) */
+.md-code-block {
+  position: relative;
+  margin: 0.75rem 0 0.9rem;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: #0d1117;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.56;
+  color: #e6edf3;
+}
+
+.md-code-block code {
+  display: block;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  color: inherit !important;
+  white-space: pre;
+}
+
+.md-code-lang {
+  display: block;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin: -0.25rem 0 0.5rem;
+}
+
+html[data-theme="light"] .md-code-block {
+  background: #0f172a;
+  border-color: #1e293b;
+  color: #e2e8f0;
+}
+
+.assistant-prose ol,
+.chat-msg-assistant ol,
+.td-doubt-assistant ol {
+  margin: 0.35rem 0 0.9rem;
+  padding-left: 1.35rem;
+}
+
+.assistant-prose ol li,
+.chat-msg-assistant ol li,
+.td-doubt-assistant ol li {
+  margin-bottom: 0.38rem;
+}
+
+.md-h {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1rem 0 0.45rem;
+  color: inherit;
+  letter-spacing: -0.01em;
+}
+
+.md-h4 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin: 0.85rem 0 0.35rem;
+  color: inherit;
+}

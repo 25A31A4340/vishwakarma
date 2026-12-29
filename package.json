@@ -1,0 +1,8 @@
+{
+  "name": "project-s",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

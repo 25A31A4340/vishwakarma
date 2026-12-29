@@ -1,0 +1,585 @@
+/**
+ * Version 3 Editorial & Study-Notes Styles
+ * Covers: Algorithms Library (#/algorithms), Vision Journeys (#/visions),
+ * and Movies & Biographies (#/movies).
+ * Works harmoniously in both Dark and Light themes without nested box-soup.
+ */
+
+/* --- Visual Flow Ribbon (Handwritten-notes top map) --- */
+.v3-flow-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1rem 0 1.65rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+}
+
+.v3-flow-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.v3-flow-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.v3-flow-arrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+/* --- Notebook Phase Spine (Algorithms Detail) --- */
+.v3-phase-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 1rem 0 1.85rem;
+}
+
+.v3-phase-card {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 1.15rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+html[data-theme="light"] .v3-phase-card {
+  background: #fffdf5;
+  border-color: #cbd5e1;
+}
+
+.v3-phase-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.v3-phase-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #fde047;
+  color: #111827;
+}
+
+.v3-phase-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.v3-phase-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+.v3-analogy-note {
+  padding: 0.62rem 0.9rem;
+  border-left: 3px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.09);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+
+.v3-analogy-note strong {
+  color: var(--text);
+}
+
+.v3-step-list {
+  margin: 0.1rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+
+.v3-phase-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+}
+
+.v3-phase-connector-line {
+  width: 2px;
+  height: 100%;
+  border-left: 2px dashed var(--accent);
+  position: relative;
+}
+
+.v3-phase-connector-line::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+/* --- Key Terms Notes Grid --- */
+.v3-terms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 680px) {
+  .v3-terms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v3-term-card {
+  padding: 0.82rem 0.95rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.v3-term-card strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.v3-term-card span {
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+/* --- Dual Insight Grid (Growth + Why Students Care) --- */
+.v3-insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1.4rem 0;
+}
+
+@media (max-width: 720px) {
+  .v3-insight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v3-insight-box {
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.v3-insight-box h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.v3-insight-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.64;
+  color: var(--text-secondary);
+}
+
+/* --- Vision Journey Milestone Spine --- */
+.v3-timeline {
+  position: relative;
+  margin: 1rem 0 1.6rem;
+  padding-left: 1.4rem;
+  border-left: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.v3-timeline-item {
+  position: relative;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.v3-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4rem - 6px);
+  top: 0.42rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.v3-timeline-year {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin-right: 0.45rem;
+}
+
+.v3-chapter {
+  margin-bottom: 1.5rem;
+}
+
+.v3-chapter h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 0.42rem;
+  color: var(--text);
+}
+
+.v3-chapter p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+/* --- Compact Preview Flow Chips in Lists --- */
+.v3-mini-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.v3-mini-step {
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* --- Movies Card Grid (Airy click-to-open summaries) --- */
+.v3-movies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .v3-movies-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v3-movie-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.14s ease;
+}
+
+.v3-movie-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.v3-movie-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.v3-movie-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+
+.v3-movie-foot {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.v3-lesson-list {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  font-size: 0.95rem;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+.v3-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 0.85rem;
+}
+
+.v3-back-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.v3-source-bar {
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* --- Clickable Study-Note Affordances (Smooth Roadmap-Drawer Feel) --- */
+.v3-clickable-node {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color 0.14s ease, transform 0.12s ease, background 0.14s ease;
+}
+
+.v3-clickable-node:hover,
+.v3-clickable-node:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.v3-clickable-chip {
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.v3-clickable-chip:hover,
+.v3-clickable-chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.v3-clickable-card {
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.15s ease, transform 0.13s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.v3-clickable-card:hover,
+.v3-clickable-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.12);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+button.v3-term-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  border: 1px solid var(--border);
+  color: inherit;
+}
+
+.v3-open-hint {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0.78;
+  white-space: nowrap;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.v3-clickable-card:hover .v3-open-hint,
+.v3-clickable-card:focus-visible .v3-open-hint,
+.v3-lesson-btn:hover .v3-open-hint {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.v3-term-hint {
+  display: inline-block;
+  margin-top: 0.42rem;
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.v3-clickable-card:hover .v3-term-hint,
+.v3-clickable-card:focus-visible .v3-term-hint {
+  opacity: 1;
+}
+
+.v3-chapter-card {
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  margin-left: -1.1rem;
+  margin-right: -1.1rem;
+}
+
+.v3-chapter-card:hover,
+.v3-chapter-card:focus-visible {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.v3-clickable-row {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.v3-clickable-row:hover,
+.v3-clickable-row:focus-visible {
+  background: var(--surface);
+  border-color: var(--accent-border);
+  outline: none;
+}
+
+.v3-lesson-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.62rem 0.78rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  line-height: 1.54;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.v3-lesson-btn:hover,
+.v3-lesson-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  outline: none;
+}
+
+@media (max-width: 720px) {
+  .v3-chapter-card {
+    margin-left: -0.45rem;
+    margin-right: -0.45rem;
+    padding: 0.85rem 0.65rem;
+  }
+
+  .v3-open-hint {
+    font-size: 0.71rem;
+  }
+}
+
+/* Handwritten-Style ASCII Pipeline Diagram (Algorithms Deep Notes) */
+.algo-ascii-flow {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  overflow-x: auto;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  max-width: 100%;
+  white-space: pre;
+}
+
+html[data-theme="light"] .algo-ascii-flow {
+  background: #fffdf5;
+  border-color: #cbd5e1;
+  color: #111827;
+}
+
+.algo-ascii-flow code {
+  font-family: var(--font-mono);
+  font-size: inherit;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
